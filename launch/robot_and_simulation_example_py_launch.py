@@ -57,7 +57,7 @@ def generate_launch_description():
         coppeliasim_robot_driver_launch,
         Node(
             package='topic_tools',
-            executable='relay_node',
+            executable='relay',
             name='ur_1_relay',
             parameters=[config_file]
         ),
