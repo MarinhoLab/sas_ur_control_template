@@ -35,8 +35,8 @@ def generate_launch_description():
         launch_arguments=[('config_file', config_file)]
     )
 
-    # The simulated robot's target_joint_positions topic is relayed to the
-    # real robot's topic so that the example (which drives `ur_1`) controls the
+    # The real robot's target_joint_positions topic is relayed to the simulated
+    # robot's topic so that the example (which drives `ur_1`) controls the
     # simulator via the same signals.
     coppeliasim_robot_driver_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource([os.path.join(
