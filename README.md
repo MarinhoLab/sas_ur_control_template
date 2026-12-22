@@ -39,7 +39,9 @@ curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_ur_control_template/re
 docker compose up
 ```
 
-#### Moving the robot
+#### Robot driver
+
+This starts the robot driver only. The robot moves when a client sends joint targets to the driver.
 
 https://github.com/user-attachments/assets/62ac7ccd-d7c8-41f7-8af8-1b17919d90f2
 
@@ -48,9 +50,9 @@ https://github.com/user-attachments/assets/62ac7ccd-d7c8-41f7-8af8-1b17919d90f2
 Run
 
 ```commandline
-mkdir -p ~/sas_tutorial_workspace/docker/sas_ur_control_template/robot_demo
-cd ~/sas_tutorial_workspace/docker/sas_ur_control_template/robot_demo
-curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_ur_control_template/refs/heads/main/docker/robot_demo/compose.yml
+mkdir -p ~/sas_tutorial_workspace/docker/sas_ur_control_template/robot
+cd ~/sas_tutorial_workspace/docker/sas_ur_control_template/robot
+curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_ur_control_template/refs/heads/main/docker/robot/compose.yml
 
 docker compose up
 ```
@@ -66,7 +68,7 @@ Run
 ```commandline
 mkdir -p ~/sas_tutorial_workspace/docker/sas_ur_control_template/simulation_demo
 cd ~/sas_tutorial_workspace/docker/sas_ur_control_template/simulation_demo
-curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_ur_control_template/refs/heads/main/docker/simulation_demo_v2/compose.yml
+curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_ur_control_template/refs/heads/main/docker/coppeliasim/simulation_demo_v2/compose.yml
 
 xhost +local:root
 docker compose up
@@ -79,7 +81,7 @@ The desired pose can be controlled via the `xd` dummy on the CoppeliaSim simulat
 ```commandline
 mkdir -p ~/sas_tutorial_workspace/docker/sas_ur_control_template/simulation_demo
 cd ~/sas_tutorial_workspace/docker/sas_ur_control_template/simulation_demo
-curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_ur_control_template/refs/heads/main/docker/simulation_demo_v2_kinematic/compose.yml
+curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_ur_control_template/refs/heads/main/docker/coppeliasim/simulation_demo_v2_kinematic/compose.yml
 
 xhost +local:root
 docker compose up
