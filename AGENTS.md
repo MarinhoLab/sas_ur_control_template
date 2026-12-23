@@ -7,6 +7,7 @@ Template package for controlling UR robots via SmartArmStack (`sas_robot_driver_
 - `config/config.yaml` — all node parameters, one top-level block per node name. The block name MUST match the node name passed via `name:=` to the launch files (e.g. `ur_sim_1`, `sas_object_server_gazebo_node`).
 - `launch/` — `robot_example_*` (**move the real robot**), `robot_and_simulation_example_py_launch.py` (real robot, and CoppeliaSim follows it), `coppeliasim/` (simulation only) and `teleoperation/`. **No Gazebo launches live here** — the Gazebo stack is driven by `sas_robot_driver_gazebo`'s own launch files (in the driver package), invoked by `docker/gazebo/compose.yml`.
 - `docker/gazebo/compose.yml` — the GazeboSim stack: `setup_vendor.sh ur` → `robot_driver_server_launch.py name:=ur_sim_1` → `object_server_launch.py` → `simulator_server_launch.py` → `gz sim ur3e_world.sdf` (all with `config_file:=<this repo's config.yaml>`).
+- `docker/robot_demo/compose.yml` — **moves the real robot** after a countdown (`robot_example_py_launch.py`). `docker/robot/compose.yml` starts only the driver. In the demo, keep `trap`, the sourced `countdown.sh` and `exec`: without them, CTRL+C during the countdown is lost and the robot moves anyway.
 - `docker/Dockerfile.Gazebo` — builds from `ghcr.io/marinholab/gazebo:jazzy` + `ros-jazzy-sas-*` from the smartarmstack apt repo; `ghcr.io/marinholab/sas-full:jazzy` already contains everything (colcon included).
 
 ## Running the GazeboSim stack headlessly (verified 2026-10 with sas-full:jazzy, gz-sim 8.15.0)

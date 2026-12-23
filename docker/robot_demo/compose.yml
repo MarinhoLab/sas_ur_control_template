@@ -1,0 +1,30 @@
+services:
+  robot_demo:
+    container_name: sas_ur_control_template_robot_demo
+    build:
+      context: https://github.com/MarinhoLab/sas_ur_control_template.git#main
+      dockerfile: docker/Dockerfile
+    init: true # CTRL+C also works while the launch file starts
+    stop_signal: SIGINT
+    stop_grace_period: 1m
+    network_mode: "host" # Reverse connection with UR robot
+    environment:
+      - ROS_DOMAIN_ID
+      - FASTRTPS_DEFAULT_PROFILES_FILE=/root/sas_ur_control_template_devel/src/sas_ur_control_template/docker/scripts/fastrtps_profile.xml # UDP, because of network_mode
+    cap_add:
+      - SYS_NICE # PREEMPT_RT
+    ulimits:
+      rtprio: 99 # PREEMPT_RT
+      rttime: -1 # PREEMPT_RT
+    configs:
+      - config.yaml
+    # `trap` ends the container with CTRL+C before the robot moves. Then `exec` is needed, so that CTRL+C reaches
+    # `ros2 launch` and it can stop the robot.
+    command: /bin/bash -c "
+      trap 'exit 1' INT TERM
+      && . src/sas_ur_control_template/docker/scripts/countdown.sh 10
+      && exec ros2 launch sas_ur_control_template robot_example_py_launch.py config_file:=/config.yaml"
+
+configs:
+  config.yaml: # The settings of your robot, for example its IP address
+    file: ./config.yaml

@@ -1,4 +1,5 @@
 #!/bin/bash
+# Source this script, so that CTRL+C during the countdown ends the container.
 
 RED='\033[0;31m'
 NC='\033[0m' # No Color

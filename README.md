@@ -12,7 +12,8 @@ This is a control template for [Universal Robots](https://www.universal-robots.c
 |---|---|
 | [Gazebo](#gazebo) | Moves the joints of a simulated UR3e |
 | [CoppeliaSim](#coppeliasim) | Moves the joints of a simulated UR3e, or its end effector |
-| [Real robot](#real-robot) | Connects to your robot, for your own programs |
+| [Real robot](#robot-demo) | **Moves the joints of your robot** |
+| [Real robot, driver only](#robot-driver) | Connects to your robot, for your own programs |
 
 All demos run in Docker. To make your own controller, clone this repository and change the sample code in `scripts`
 (Python) or `src` (C++). See [Example programs](#example-programs).
@@ -118,9 +119,38 @@ Set `ip` in `config.yaml`, then run
 docker compose up
 ```
 
-### Robot driver
+### Robot demo
 
 https://github.com/user-attachments/assets/62ac7ccd-d7c8-41f7-8af8-1b17919d90f2
+
+After a countdown of 10 seconds, every joint moves by up to 3 degrees to both sides of where it is, for about 30 seconds.
+
+Run
+
+```commandline
+mkdir -p ~/sas_tutorial_workspace/docker/sas_ur_control_template/robot_demo
+cd ~/sas_tutorial_workspace/docker/sas_ur_control_template/robot_demo
+curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_ur_control_template/refs/heads/main/docker/robot_demo/compose.yml
+curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_ur_control_template/refs/heads/main/config/config.yaml
+```
+
+Set `ip` in `config.yaml`, then run
+
+```commandline
+docker compose up --build
+```
+
+Press `CTRL+C` to stop. During the countdown, this ends the demo before the robot moves. It does not replace the
+emergency stop.
+
+`--build` gets the latest version of the demo from GitHub. Without an internet connection, leave it out after the
+first time.
+
+> [!NOTE]
+> If the driver says that the calibration parameters don't match, `calibration_checksum` in `config.yaml` is that of
+> another robot. This demo works anyway, because it only moves the joints.
+
+### Robot driver
 
 This starts the driver only. The robot moves when a program sends joint targets to `ur_1`.
 
