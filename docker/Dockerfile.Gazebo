@@ -12,7 +12,8 @@ RUN sudo apt update
 RUN sudo apt-get install -y ros-jazzy-sas-*
 
 RUN sudo apt-get update && sudo apt-get upgrade --with-new-pkgs -y
-RUN python3 -m pip install --upgrade dqrobotics --break-system-packages
+# The apt package of sas_core needs marinholab-sas-core from PyPI
+RUN python3 -m pip install --upgrade dqrobotics marinholab-sas-core --break-system-packages
 RUN mkdir -p /root/sas_ur_control_template_devel/src
 COPY . /root/sas_ur_control_template_devel/src/sas_ur_control_template
 WORKDIR /root/sas_ur_control_template_devel

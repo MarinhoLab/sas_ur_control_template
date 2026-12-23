@@ -1,3 +1,5 @@
+name: sas_ur_control_template_teleoperation # Not the name of this folder, which other packages have too
+
 services:
 
   gazebo:

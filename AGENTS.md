@@ -37,7 +37,7 @@ Gotchas that cost time (verified the hard way):
 
 ## Things to know about the simulation (image of 2026-12-22, gz-sim 8.16.0)
 
-- **`/frame_camera/get/pose` is silent.** `entity_names` in `config.yaml` has `frame_camera` for the teleoperation, but `ur3e_world.sdf` has only `frame_x` and `frame_xd`. Their poses come from the `AbsolutePosePublisher` plugin in that world, on `/world/ur3e_world/absolute_pose/info`.
+- **`frame_camera` is the camera of the teleoperation:** behind the base, z looks at the robot, and y points up. With a `sas_robot_driver_gazebo` from before 2026-12-23, `/frame_camera/get/pose` is silent, because its `ur3e_world.sdf` has only `frame_x` and `frame_xd`. The poses come from the `AbsolutePosePublisher` plugin in that world, on `/world/ur3e_world/absolute_pose/info`.
 - **Control is velocity-limited:** each `JointPositionController` uses `cmd_max: 0.25` rad/s, so joints take seconds to reach a new target. When testing motion, command continuously and read back after >=5s; one-shot commands read as "no movement".
 - Verified end-to-end: ROS `set/target_joint_positions` → bridge → gz `cmd_pos` (topic `/model/ur3e/joint/<name>/0/cmd_pos`, msg `gz.msgs.VelocityPI`) → robot moves; ROS `get/joint_states` reflects Gazebo state.
 
