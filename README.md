@@ -27,6 +27,12 @@ Sample containers for real robot and simulated robot motion are available. Those
 > [!TIP]
 > Use your robot's IP address using the `ip` parameter in the launch file. Refer to `robot_connection_test/compose.yml`.
 
+> [!TIP]
+> If using a firewall, make sure to enable incomming messages from the ports used by the Universal Robots Software (i.e., 50001 to 50004). If using `ufw`, enable tcp messages from the robot's IP address by running:
+> ```bash
+> sudo ufw allow from 192.170.10.13 to any port 50001:50004 proto tcp
+> 
+
 #### Communication test
 
 Run
