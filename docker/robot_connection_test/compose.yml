@@ -12,7 +12,13 @@ services:
     ulimits:
       rtprio: 99 # PREEMPT_RT
       rttime: -1 # PREEMPT_RT
+    configs:
+      - config.yaml
     command: /bin/bash -c "
       wget https://raw.githubusercontent.com/mmmarinho/ROS2_Tutorial/refs/heads/main/docs/source/docker/fastrtps_profile.xml
       && export FASTRTPS_DEFAULT_PROFILES_FILE=$(pwd)/fastrtps_profile.xml
-      && ros2 launch sas_robot_driver_ur robot_launch.py ip:='192.168.0.5'"
+      && ros2 launch sas_robot_driver_ur robot_launch.py config_file:=/config.yaml"
+
+configs:
+  config.yaml: # The settings of your robot, for example its IP address
+    file: ./config.yaml
