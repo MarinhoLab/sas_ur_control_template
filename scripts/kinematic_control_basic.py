@@ -38,7 +38,7 @@ def main(args=None):
     rclcpp_init()
     roscpp_node = rclcpp_Node("sas_robot_driver_ur_task_space_example_node_cpp")
 
-    rospy_node.declare_parameter('robot_topic_name', '/ur3e')
+    rospy_node.declare_parameter('robot_topic_name', 'ur_sim_1')
     robot_topic_name = rospy_node.get_parameter('robot_topic_name').get_parameter_value().string_value
 
     clock = Clock(cfg['sampling_time'])

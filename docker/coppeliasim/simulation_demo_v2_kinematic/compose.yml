@@ -6,13 +6,11 @@ services:
     stop_signal: SIGINT
     environment:
       - ROS_DOMAIN_ID
-      - XD_TOPIC_NAME=/sas_robot_driver_coppeliasim/object/xd
     volumes:
       - sas-ur-control-template-repo-data:/root/sas_ur_control_template_devel/src/sas_ur_control_template/
     command: /bin/bash -c "
       ros2 launch sas_ur_control_template \
-      simulation_v2_kinematics_example_py_launch.py \
-      xd_topic_name:=$$XD_TOPIC_NAME"
+      simulation_v2_kinematics_example_py_launch.py"
 
   coppeliasim:
     image: murilomarinho/coppeliasim:latest
@@ -30,6 +28,7 @@ services:
       - ~/.Xauthority:/root/.Xauthority # x server related
     command: /bin/bash -c "
       ls "$$COPPELIA_SIM_CONTAINER_SCENE_PATH"
+      && sudo apt-get update && sudo apt-get upgrade --with-new-pkgs -y
       && [ -f "$$COPPELIA_SIM_CONTAINER_SCENE_PATH/$$COPPELIA_SIM_SCENE_FILE" ]
       && cd "$$COPPELIASIM_PATH"
       && ./coppeliaSim.sh 

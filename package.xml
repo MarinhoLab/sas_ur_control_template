@@ -21,7 +21,6 @@
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>python3-numpy</exec_depend>
   <exec_depend>sas_datalogger</exec_depend>
-  <exec_depend>sas_robot_driver_coppeliasim</exec_depend>
   <exec_depend>topic_tools</exec_depend>
 
   <!-- dqrobotics (Python bindings used by installed scripts) has no rosdep

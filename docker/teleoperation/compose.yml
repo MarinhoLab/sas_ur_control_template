@@ -12,7 +12,7 @@ services:
     privileged: true
     environment:
       - ROS_DOMAIN_ID
-      - FASTRTPS_DEFAULT_PROFILES_FILE=/root/sas_ur_control_template_devel/src/sas_ur_control_template/scripts/fastrtps_profile.xml
+      - FASTRTPS_DEFAULT_PROFILES_FILE=/root/sas_ur_control_template_devel/src/sas_ur_control_template/docker/scripts/fastrtps_profile.xml
       - DISPLAY
     network_mode: "host" # x server related
     stdin_open: true

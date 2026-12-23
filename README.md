@@ -25,8 +25,8 @@ Sample containers for real robot and simulated robot motion are available. Those
 > Be sure that the teaching pendant is in `Remote Control` mode.
 
 > [!IMPORTANT]
-> The driver reads the settings of your robot from `config.yaml`. Update them to match your robot, at least its IP address (`ip`).
-> The steps below download this file. If you cloned this repository, update `ur_1` in `config/config.yaml` instead, and build the package again.
+> The driver reads the settings of your robot from `config.yaml`, in the block `ur_1`. Update them to match your robot, at least its IP address (`ip`).
+> The steps below download this file. If you cloned this repository, update `config/config.yaml` instead, and build the package again.
 
 > [!TIP]
 > If this computer has a firewall, it must allow incoming TCP connections from the robot to ports 50001 to 50004. For `ufw`, run this with the IP address of your robot instead of `<ROBOT_IP>`:
@@ -42,10 +42,10 @@ Run
 mkdir -p ~/sas_tutorial_workspace/docker/sas_ur_control_template/robot_connection_test
 cd ~/sas_tutorial_workspace/docker/sas_ur_control_template/robot_connection_test
 curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_ur_control_template/refs/heads/main/docker/robot_connection_test/compose.yml
-curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_robot_driver_ur/refs/heads/jazzy/config/config.yaml
+curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_ur_control_template/refs/heads/main/config/config.yaml
 ```
 
-Set `ip` in `config.yaml` to the IP address of your robot, then run
+Set `ip` of `ur_1` in `config.yaml` to the IP address of your robot, then run
 
 ```commandline
 docker compose up
@@ -65,10 +65,10 @@ Run
 mkdir -p ~/sas_tutorial_workspace/docker/sas_ur_control_template/robot
 cd ~/sas_tutorial_workspace/docker/sas_ur_control_template/robot
 curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_ur_control_template/refs/heads/main/docker/robot/compose.yml
-curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_robot_driver_ur/refs/heads/jazzy/config/config.yaml
+curl -OL https://raw.githubusercontent.com/MarinhoLab/sas_ur_control_template/refs/heads/main/config/config.yaml
 ```
 
-Set `ip` in `config.yaml` to the IP address of your robot, then run
+Set `ip` of `ur_1` in `config.yaml` to the IP address of your robot, then run
 
 ```commandline
 docker compose up
@@ -104,6 +104,10 @@ xhost +local:root
 docker compose up
 ```
 
+The robot, `x` and `xd` in the scene `scenes/UR3e_4100rev0_sas.ttt` have the
+[scripts of `sas_robot_driver_coppeliasim`](https://github.com/MarinhoLab/sas_robot_driver_coppeliasim#adding-capabilities-to-your-own-scenes),
+which connect them with ROS 2.
+
 ### Example programs
 
 The launch files start these programs, with their parameters from `config/config.yaml`. All of them move the robot with
@@ -111,11 +115,11 @@ the topic prefix `robot_topic_name`, also if it is the real one.
 
 | Program | Parameter | Default | Purpose |
 |---|---|---|---|
-| `joint_interface_example.py` | `robot_topic_name` | `ur3e` | Moves the joints |
-| `joint_interface_example_cpp` | `robot_topic_name` | `ur_1_sim` | The same in C++ |
+| `joint_interface_example.py` | `robot_topic_name` | `ur_sim_1` | Moves the joints |
+| `joint_interface_example_cpp` | `robot_topic_name` | `ur_sim_1` | The same in C++ |
 | `kinematic_control.py` | `robot_topic_name` | `/sas_robot_driver_coppeliasim/UR3e` | Moves the end effector to the pose of an object |
 | | `xd_topic_name` | `/sas_robot_driver_coppeliasim/object/xd` | Topic prefix of that object |
-| `kinematic_control_basic.py` | `robot_topic_name` | `/ur3e` | Moves the end effector in fixed steps of up to 35 cm. No launch file starts it |
+| `kinematic_control_basic.py` | `robot_topic_name` | `ur_sim_1` | Moves the end effector in fixed steps of up to 35 cm. No launch file starts it |
 
 # Configuration
 

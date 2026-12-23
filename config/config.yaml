@@ -8,34 +8,14 @@
 #   ur_1     - the real robot
 #   ur_sim_1 - the simulated robot (Gazebo)
 #
-# Note: the CoppeliaSim example nodes reference `sas_robot_driver_coppeliasim/UR3e`
-# as their `robot_topic_name`; that is the CoppeliaSim scene's internal robot
-# model name and is intentionally left unchanged.
+# In CoppeliaSim, the robot is `sas_robot_driver_coppeliasim/UR3e`, because its
+# topics have the name that the robot has in the scene.
 #
 # The `ur_1` block configures the `sas_robot_driver_ur_node` started by
 # `sas_robot_driver_ur/robot_launch.py` (see that package for the full
 # parameter list). Note that the driver launch file starts the node named
 # `ur3e` by default; pass `name:=ur_1` (or change the key here) so the
 # parameters below are picked up.
-#
-# The `sas_robot_driver_coppeliasim` block configures the
-# `sas_robot_driver_coppeliasim_node` started by
-# `sas_robot_driver_coppeliasim/robot_launch.py`.
-#
-# Some parameters (e.g. the teleoperation `CONTROL_PC_IP`, `PATIENT_SIDE_PORT`
-# and `OPERATOR_SIDE_PORT`) are environment-dependent and therefore still
-# provided from the environment by their launch files.
-
-# sas_robot_driver_coppeliasim_node
-sas_robot_driver_coppeliasim:
-  ros__parameters:
-    ip: '127.0.0.1'
-    port: 23000
-    timeout: 1000
-    robot_joint_names: ["shoulder_pan_joint", "shoulder_lift_joint", "elbow_joint", "wrist_1_joint", "wrist_2_joint", "wrist_3_joint"]
-    joint_limits_min: [-360.0, -360.0, -360.0, -360.0, -360.0, -720.0]  # The last joint has no limit
-    joint_limits_max: [360.0, 360.0, 360.0, 360.0, 360.0, 720.0]  # The last joint has no limit
-    thread_sampling_time_sec: 0.002  # Robot thread is at 500 Hz
 
 # sas_robot_driver_ur_node
 ur_1:
@@ -73,14 +53,13 @@ sas_ur_control_template_kinematics_example_py:
     xd_topic_name: "/sas_robot_driver_coppeliasim/object/xd"
 
 # topic_tools relay (robot_and_simulation_example_py_launch.py)
-# Forwards the real robot's set/target_joint_positions to the CoppeliaSim
-# simulator's set/target_joint_positions, so the example (which drives `ur_1`)
-# controls the simulation via the same signals. This replaces the previous
-# inline SetRemap in the launch file.
+# Sends the targets of the real robot to the robot in CoppeliaSim too, so that
+# the simulation follows the robot. Nothing goes from the simulation to the
+# robot.
 ur_1_relay:
   ros__parameters:
     input_topic: "/ur_1/set/target_joint_positions"
-    output_topic: "/sas_robot_driver_coppeliasim/set/target_joint_positions"
+    output_topic: "/sas_robot_driver_coppeliasim/UR3e/set/target_joint_positions"
 
 # sas_patient_side_manager_node (teleoperation/_sas_patient_side_manager_launch.py)
 sas_patient_side_manager_node:
@@ -106,6 +85,7 @@ sas_robot_kinematics_constrained_multiarm:
     n: 100.0
     n_d: 6.0
     damping: 0.01
+    joint_ponderation_diagonal: ["EMPTY_LIST"]  # The same damping for all joints
     damping_secondary: 0.0000001
     damping_secondary_labels: ["2_8"]
     alpha: 0.99999

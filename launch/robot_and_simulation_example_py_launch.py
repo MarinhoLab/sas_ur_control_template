@@ -35,26 +35,14 @@ def generate_launch_description():
         launch_arguments=[('config_file', config_file)]
     )
 
-    # The real robot's target_joint_positions topic is relayed to the simulated
-    # robot's topic so that the example (which drives `ur_1`) controls the
-    # simulator via the same signals.
-    coppeliasim_robot_driver_launch = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource([os.path.join(
-            get_package_share_directory('sas_robot_driver_coppeliasim'), 'launch'),
-            '/robot_launch.py']),
-        launch_arguments=[
-            ('name', 'sas_robot_driver_coppeliasim'),
-            ('config_file', config_file),
-        ]
-    )
-
     return LaunchDescription([
         DeclareLaunchArgument(
             'config_file',
             default_value=os.path.join(get_package_share_directory('sas_ur_control_template'), 'config', 'config.yaml')
         ),
         robot_example_py_launch,
-        coppeliasim_robot_driver_launch,
+        # The scene in CoppeliaSim has its own ROS 2 topics. This sends it the
+        # targets of the real robot too, so that the simulation follows the robot.
         Node(
             package='topic_tools',
             executable='relay',
