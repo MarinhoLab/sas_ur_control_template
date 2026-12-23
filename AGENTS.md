@@ -5,7 +5,7 @@ Template package for controlling UR robots via SmartArmStack (`sas_robot_driver_
 ## Layout quick map
 
 - `config/config.yaml` — all node parameters, one top-level block per node name. The block name MUST match the node name passed via `name:=` to the launch files (e.g. `ur_sim_1`, `sas_object_server_gazebo_node`).
-- `launch/` — teleoperation + CoppeliaSim launches only. **No Gazebo launches live here** — the Gazebo stack is driven by `sas_robot_driver_gazebo`'s own launch files (in the driver package), invoked by `docker/gazebo/compose.yml`.
+- `launch/` — `robot_example_*` (**move the real robot**), `robot_and_simulation_example_py_launch.py` (real robot, and CoppeliaSim follows it), `coppeliasim/` (simulation only) and `teleoperation/`. **No Gazebo launches live here** — the Gazebo stack is driven by `sas_robot_driver_gazebo`'s own launch files (in the driver package), invoked by `docker/gazebo/compose.yml`.
 - `docker/gazebo/compose.yml` — the GazeboSim stack: `setup_vendor.sh ur` → `robot_driver_server_launch.py name:=ur_sim_1` → `object_server_launch.py` → `simulator_server_launch.py` → `gz sim ur3e_world.sdf` (all with `config_file:=<this repo's config.yaml>`).
 - `docker/Dockerfile.Gazebo` — builds from `ghcr.io/marinholab/gazebo:jazzy` + `ros-jazzy-sas-*` from the smartarmstack apt repo; `ghcr.io/marinholab/sas-full:jazzy` already contains everything (colcon included).
 
@@ -35,14 +35,9 @@ Gotchas that cost time (verified the hard way):
 4. Startup timeline: vendor clone ~10s, colcon ~3s, nodes init ~15s, `::Connected to robot.` → `::Robot initialized.` appears ~10-20s after `gz sim` starts. Use generous timeouts.
 5. Verify with: `ros2 topic echo /ur_sim_1/get/joint_states` and `gz topic -l` / `gz topic --echo --topic /world/ur3e_world/...` (note: `gz topic --echo` never exits on its own; always wrap in `timeout`).
 
-## Known repo/image mismatches (as of image 26.10.1130329, repo main @3175b8e)
+## Things to know about the simulation (image of 2026-12-22, gz-sim 8.16.0)
 
-- **Object-server pose topics are silent unless the world loads the `AbsolutePosePublisher` plugin.** The image's bundled `ur3e_world.sdf` predates the upstream plugin block; upstream `jazzy` branch of MarinhoLab/sas_robot_driver_gazebo has it:
-  ```
-  <plugin filename="AbsolutePosePublisher" name="absolute_pose_publisher::AbsolutePosePublisher">
-      <topic>/world/ur3e_world/absolute_pose/info</topic> ...
-  ```
-  The repo's `config.yaml` sets `get_pose_topic_name: /world/ur3e_world/absolute_pose/info` and `entity_names: [frame_x, frame_xd, frame_camera]`, but the bundled world has no `frame_camera` model either (only frame_x/frame_xd). Fixing the world (plugin + frame_camera include) makes `/frame_x|frame_xd|frame_camera/get/pose` stream. The `.so` ships at `/opt/ros/jazzy/share/sas_robot_driver_gazebo/plugins/` and `GZ_SIM_SYSTEM_PLUGIN_PATH` is already set.
+- **`/frame_camera/get/pose` is silent.** `entity_names` in `config.yaml` has `frame_camera` for the teleoperation, but `ur3e_world.sdf` has only `frame_x` and `frame_xd`. Their poses come from the `AbsolutePosePublisher` plugin in that world, on `/world/ur3e_world/absolute_pose/info`.
 - **Control is velocity-limited:** each `JointPositionController` uses `cmd_max: 0.25` rad/s, so joints take seconds to reach a new target. When testing motion, command continuously and read back after >=5s; one-shot commands read as "no movement".
 - Verified end-to-end: ROS `set/target_joint_positions` → bridge → gz `cmd_pos` (topic `/model/ur3e/joint/<name>/0/cmd_pos`, msg `gz.msgs.VelocityPI`) → robot moves; ROS `get/joint_states` reflects Gazebo state.
 

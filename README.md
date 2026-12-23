@@ -104,6 +104,19 @@ xhost +local:root
 docker compose up
 ```
 
+### Example programs
+
+The launch files start these programs, with their parameters from `config/config.yaml`. All of them move the robot with
+the topic prefix `robot_topic_name`, also if it is the real one.
+
+| Program | Parameter | Default | Purpose |
+|---|---|---|---|
+| `joint_interface_example.py` | `robot_topic_name` | `ur3e` | Moves the joints |
+| `joint_interface_example_cpp` | `robot_topic_name` | `ur_1_sim` | The same in C++ |
+| `kinematic_control.py` | `robot_topic_name` | `/sas_robot_driver_coppeliasim/UR3e` | Moves the end effector to the pose of an object |
+| | `xd_topic_name` | `/sas_robot_driver_coppeliasim/object/xd` | Topic prefix of that object |
+| `kinematic_control_basic.py` | `robot_topic_name` | `/ur3e` | Moves the end effector in fixed steps of up to 35 cm. No launch file starts it |
+
 # Configuration
 
 > [!CAUTION]
