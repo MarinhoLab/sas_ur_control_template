@@ -64,6 +64,8 @@ int main(int argc, char** argv)
         std::this_thread::sleep_for(std::chrono::milliseconds(10));
         rclcpp::spin_some(node);
     }
+    if (kill_this_process)
+        return 0;
 
     // Get topic information
     RCLCPP_INFO_STREAM(node->get_logger(), "topic_prefix = " << rdi.get_topic_prefix());
@@ -73,13 +75,13 @@ int main(int argc, char** argv)
     RCLCPP_INFO_STREAM(node->get_logger(), "joint positions = " << joint_positions);
 
     // For some iterations. Note that this can be stopped with CTRL+C.
-    for (auto i = 0; i < 5000; ++i)
+    for (auto i = 0; i < 30000 && !kill_this_process; ++i)
     {
         clock.update_and_sleep();
 
         // Move the joints
         auto target_joint_positions =
-            joint_positions + Eigen::VectorXd::Ones(joint_positions.size()) * deg2rad(10.0 * sin(i / (50.0 * pi)));
+            joint_positions + Eigen::VectorXd::Ones(joint_positions.size()) * deg2rad(3.0 * sin(i / (500.0 * pi)));
         // print(target_joint_positions)
         rdi.send_target_joint_positions(target_joint_positions);
 
