@@ -29,9 +29,9 @@
 #include <sas_robot_driver/sas_robot_driver_client.hpp>
 #include <dqrobotics/utils/DQ_Math.h>
 
-using namespace DQ_robotics;
-
-#include <signal.h>
+#include <csignal>
+// The signal handler can only reach a global variable.
+// NOLINTNEXTLINE(cppcoreguidelines-avoid-non-const-global-variables)
 static std::atomic_bool kill_this_process(false);
 void sig_int_handler(int)
 {
@@ -81,7 +81,8 @@ int main(int argc, char** argv)
 
         // Move the joints
         auto target_joint_positions =
-            joint_positions + Eigen::VectorXd::Ones(joint_positions.size()) * deg2rad(3.0 * sin(i / (500.0 * pi)));
+            joint_positions + Eigen::VectorXd::Ones(joint_positions.size()) *
+                                  DQ_robotics::deg2rad(3.0 * sin(i / (500.0 * DQ_robotics::pi)));
         // print(target_joint_positions)
         rdi.send_target_joint_positions(target_joint_positions);
 
